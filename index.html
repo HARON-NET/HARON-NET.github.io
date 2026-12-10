@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HARON NET — التحميل الرسمي للتطبيقات</title>
+  <meta name="description" content="حمّل تطبيقي HARON NET PRO للوكلاء وأصحاب الأبراج و HARON NET للمشتركين مباشرةً بأحدث إصدار APK." />
+  <meta name="theme-color" content="#070B12" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HARON NET — التطبيقات الرسمية" />
+  <meta property="og:description" content="التحميل المباشر لأحدث إصدار من HARON NET PRO (وكلاء) و HARON NET (مشتركين)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070B12;
+      --card: #111823;
+      --card2: #18212E;
+      --text: #F2F5FA;
+      --muted: #8B97A8;
+      --border: #222D3C;
+      --primary: #4CC3FF;
+      --primary-ink: #04202E;
+      --green: #3DDC97;
+      --green-bg: #0F2A21;
+      --glow1: rgba(76, 195, 255, 0.16);
+      --glow2: rgba(61, 220, 151, 0.12);
+    }
+    body.light {
+      --bg: #F3F5F9;
+      --card: #FFFFFF;
+      --card2: #EEF1F6;
+      --text: #101828;
+      --muted: #667085;
+      --border: #E0E5EE;
+      --primary: #1AA7EC;
+      --primary-ink: #FFFFFF;
+      --green: #12A36B;
+      --green-bg: #E2F6EE;
+      --glow1: rgba(26, 167, 236, 0.12);
+      --glow2: rgba(18, 163, 107, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(680px 360px at 85% -5%, var(--glow1), transparent 65%),
+        radial-gradient(560px 320px at 10% 15%, var(--glow2), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background .25s ease, color .25s ease;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 56px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      background: color-mix(in srgb, var(--card) 84%, transparent);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 10px 16px;
+      position: sticky; top: 12px; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: .3px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #4CC3FF, #1AA7EC);
+      color: #04202E; display: grid; place-items: center; font-weight: 900; font-size: 18px;
+    }
+    .theme-btn {
+      background: var(--card2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 99px; padding: 7px 14px; font-family: inherit; font-weight: 700;
+      font-size: 13px; cursor: pointer;
+    }
+    .hero { text-align: center; padding: 36px 8px 26px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 99px; padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 4px rgba(61,220,151,.2); }
+    h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 900; line-height: 1.25; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 18px; font-size: 15px; }
+    .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .trust span {
+      background: var(--card); border: 1px solid var(--border); border-radius: 99px;
+      padding: 5px 12px; font-size: 12px; color: var(--muted); font-weight: 700;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px; margin-top: 22px;
+    }
+    .app-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 22px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .app-card:hover { transform: translateY(-2px); }
+    .app-card.pro { border-color: rgba(76, 195, 255, .36); }
+    .app-card.sub { border-color: rgba(61, 220, 151, .36); }
+    .strip { position: absolute; top: 0; right: 0; left: 0; height: 4px; }
+    .pro .strip { background: linear-gradient(90deg, #4CC3FF, #6A5AF9); }
+    .sub .strip { background: linear-gradient(90deg, #3DDC97, #1AA7EC); }
+    .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .app-icon {
+      width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center;
+      font-size: 26px; font-weight: 900; flex-shrink: 0;
+    }
+    .pro .app-icon { background: linear-gradient(135deg, #4CC3FF, #1AA7EC); color: #04202E; }
+    .sub .app-icon { background: linear-gradient(135deg, #3DDC97, #12A36B); color: #04202E; }
+    .app-title { font-size: 21px; font-weight: 900; direction: ltr; text-align: right; }
+    .app-sub { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .badge {
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+      background: var(--card2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .badge.ltr { direction: ltr; }
+    .badge.sky { color: var(--primary); background: rgba(76,195,255,.12); border-color: rgba(76,195,255,.3); }
+    .badge.grn { color: var(--green); background: var(--green-bg); border-color: rgba(61,220,151,.3); }
+    .desc { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .features { list-style: none; display: grid; gap: 8px; margin-bottom: 20px; flex: 1; }
+    .features li {
+      background: var(--card2); border-radius: 13px; padding: 9px 12px;
+      font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+    }
+    .check { color: var(--green); font-weight: 900; }
+    .pro .check { color: var(--primary); }
+    .actions { display: flex; gap: 8px; }
+    .btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; border: none; border-radius: 15px; padding: 14px 16px;
+      font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
+      transition: transform .12s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-pro { background: linear-gradient(135deg, #4CC3FF, #1AA7EC); color: #04202E; }
+    .btn-sub { background: linear-gradient(135deg, #3DDC97, #12A36B); color: #04202E; }
+    .btn-share {
+      flex: 0 0 auto; background: var(--card2); color: var(--text);
+      border: 1px solid var(--border); padding: 14px 15px; font-size: 14px;
+    }
+    .support {
+      margin-top: 22px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .support h3 { font-size: 16px; font-weight: 800; }
+    .support p { font-size: 13px; color: var(--muted); }
+    .wa-btn {
+      text-decoration: none; background: var(--green-bg); color: var(--green);
+      border: 1px solid var(--green); border-radius: 14px; padding: 10px 18px;
+      font-weight: 800; font-size: 14px;
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: .22s ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <span>HARON NET</span>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ فاتح</button>
+    </nav>
+
+    <header class="hero">
+      <div class="pill"><span class="dot"></span> التحميل الرسمي المباشر · Android</div>
+      <h1>تطبيقات HARON NET</h1>
+      <p>أحدث إصدارات تطبيقي HARON NET PRO للوكلاء و HARON NET للمشتركين بروابط مباشرة تتحدّث تلقائياً مع كل إصدار جديد.</p>
+      <div class="trust">
+        <span>⚡ رابط APK مباشر</span>
+        <span>🛡️ نسخ رسمية وموقّعة</span>
+        <span>🔄 أحدث إصدار دائماً</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- 1. HARON NET PRO -->
+      <article class="app-card pro">
+        <div class="strip"></div>
+        <div class="app-head">
+          <div class="app-icon">⚡</div>
+          <div>
+            <div class="app-title">HARON NET PRO</div>
+            <div class="app-sub">تطبيق الوكلاء وأصحاب الأبراج</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge sky">أندرويد · وكلاء</span>
+          <span class="badge ltr" id="proVer">أحدث إصدار</span>
+          <span class="badge ltr" id="proSize" style="display:none"></span>
+        </div>
+        <p class="desc">إدارة متكاملة لشبكتك من الهاتف: تفعيل وتجديد المشتركين، مراقبة أجهزة البث، إدارة الديون، وتنبيهات واتساب.</p>
+        <ul class="features">
+          <li><span class="check">✓</span> دعم SAS4 والوطني FTTH وإيرثلنك في تطبيق واحد</li>
+          <li><span class="check">✓</span> مراقبة أجهزة MikroTik وUBNT وMimosa لحظياً</li>
+          <li><span class="check">✓</span> المساعد الذكي AI وتنبيهات واتساب والقوالب</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-pro" href="https://github.com/HARON-NET/HARON-NET-SAS4/releases/latest/download/HARON_NET_SAS4.apk" onclick="showToast('جاري بدء تحميل HARON NET PRO...')">⬇ تحميل HARON NET PRO</a>
+          <button class="btn btn-share" onclick="shareSite('HARON NET PRO')" title="مشاركة">مشاركة</button>
+        </div>
+      </article>
+
+      <!-- 2. HARON NET -->
+      <article class="app-card sub">
+        <div class="strip"></div>
+        <div class="app-head">
+          <div class="app-icon">🌐</div>
+          <div>
+            <div class="app-title">HARON NET</div>
+            <div class="app-sub">تطبيق المشتركين</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge grn">أندرويد · مشتركين</span>
+          <span class="badge ltr" id="subVer">أحدث إصدار</span>
+          <span class="badge ltr" id="subSize" style="display:none"></span>
+        </div>
+        <p class="desc">واجهة سريعة وبسيطة للمشترك لمتابعة حالة اشتراكه اليومي، الأيام المتبقية، واستلام التنبيهات والتواصل مع الدعم.</p>
+        <ul class="features">
+          <li><span class="check">✓</span> عرض حالة الاشتراك وتاريخ الانتهاء والأيام المتبقية</li>
+          <li><span class="check">✓</span> تنبيهات فورية قبل انتهاء الاشتراك</li>
+          <li><span class="check">✓</span> خفيف وسريع مع تواصل مباشر مع الوكيل</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-sub" href="https://github.com/HARON-NET/HARON-NET/releases/latest/download/HARON_NET.apk" onclick="showToast('جاري بدء تحميل HARON NET...')">⬇ تحميل HARON NET</a>
+          <button class="btn btn-share" onclick="shareSite('HARON NET')" title="مشاركة">مشاركة</button>
+        </div>
+      </article>
+    </main>
+
+    <section class="support" id="supportBox">
+      <div>
+        <h3>هل تحتاج مساعدة أو تفعيل اشتراك؟</h3>
+        <p>تواصل معنا مباشرة عبر واتساب للدعم الفني وتفعيل حسابات الوكلاء.</p>
+      </div>
+      <a class="wa-btn" href="https://wa.me/" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
+    </section>
+
+    <footer>© 2026 HARON NET — جميع الحقوق محفوظة</footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+    function shareSite(appName) {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: appName, text: "حمّل " + appName + " من الموقع الرسمي:", url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => showToast("تم نسخ رابط الموقع للمشاركة"));
+      }
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light");
+      document.getElementById("themeBtn").textContent = isLight ? "🌙 داكن" : "☀️ فاتح";
+      localStorage.setItem("hn_theme", isLight ? "light" : "dark");
+    }
+    if (localStorage.getItem("hn_theme") === "light") toggleTheme();
+    if (!"") document.getElementById("supportBox").style.display = "none";
+
+    // جلب رقم آخر إصدار وحجم الـ APK تلقائياً من GitHub Releases
+    async function loadReleaseMeta(repo, apkName, verId, sizeId) {
+      try {
+        const res = await fetch("https://api.github.com/repos/" + repo + "/releases/latest");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.tag_name) {
+          document.getElementById(verId).textContent = data.tag_name;
+        }
+        const asset = (data.assets || []).find(a => a.name === apkName) || (data.assets || []).find(a => (a.name || "").endsWith(".apk"));
+        if (asset && asset.size) {
+          const mb = (asset.size / (1024 * 1024)).toFixed(1) + " MB";
+          const sEl = document.getElementById(sizeId);
+          sEl.textContent = mb;
+          sEl.style.display = "inline-block";
+        }
+      } catch (_) {}
+    }
+    loadReleaseMeta("HARON-NET/HARON-NET-SAS4", "HARON_NET_SAS4.apk", "proVer", "proSize");
+    loadReleaseMeta("HARON-NET/HARON-NET", "HARON_NET.apk", "subVer", "subSize");
+  </script>
+</body>
+</html>
