@@ -3,367 +3,804 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HARON NET — التحميل الرسمي ونسخة الويب</title>
-  <meta name="description" content="حمّل تطبيقي HARON NET PRO للوكلاء و HARON NET للمشتركين بصيغة APK، أو افتح نسخة الويب مباشرةً على اللابتوب والآيفون." />
-  <meta name="theme-color" content="#070B12" />
+  <title>HARON NET — منصة إدارة شبكات الإنترنت والتطبيقات الرسمية</title>
+  <meta name="description" content="المنصة الرسمية لتحميل HARON NET PRO لوكلاء الإنترنت وأصحاب الأبراج (أندرويد وويب) وتطبيق HARON NET للمشتركين. يدعم SAS4 والوطني FTTH وإيرثلنك." />
+  <meta name="theme-color" content="#0B0F17" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="HARON NET — التطبيقات الرسمية ونسخة الويب" />
-  <meta property="og:description" content="التحميل المباشر لأحدث إصدار من HARON NET PRO (أندرويد وويب للابتوب/الآيفون) وتطبيق HARON NET للمشتركين." />
+  <meta property="og:url" content="https://haron-net.github.io/" />
+  <meta property="og:title" content="HARON NET PRO — التحميل الرسمي ونسخة الويب" />
+  <meta property="og:description" content="إدارة المشتركين والديون وأجهزة البث لوكلاء SAS4 والوطني FTTH وإيرثلنك — للأندرويد والآيفون والكمبيوتر." />
+  <meta property="og:image" content="https://haron-net.github.io/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070B12;
-      --card: #111823;
-      --card2: #18212E;
-      --text: #F2F5FA;
-      --muted: #8B97A8;
-      --border: #222D3C;
-      --primary: #4CC3FF;
-      --primary-ink: #04202E;
-      --green: #3DDC97;
-      --green-bg: #0F2A21;
-      --purple: #8B7CFF;
-      --purple-bg: #171530;
-      --glow1: rgba(76, 195, 255, 0.16);
-      --glow2: rgba(61, 220, 151, 0.12);
+      --bg: #0B0F17;
+      --surface: #121722;
+      --surface-2: #171E2C;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F1F5F9;
+      --text-2: #CBD5E1;
+      --muted: #8B98AB;
+      --accent: #0EA5E9;
+      --accent-hover: #38BDF8;
+      --accent-ink: #04131D;
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --accent-soft: rgba(14, 165, 233, 0.12);
     }
-    body.light {
-      --bg: #F3F5F9;
-      --card: #FFFFFF;
-      --card2: #EEF1F6;
-      --text: #101828;
-      --muted: #667085;
-      --border: #E0E5EE;
-      --primary: #1AA7EC;
-      --primary-ink: #FFFFFF;
-      --green: #12A36B;
-      --green-bg: #E2F6EE;
-      --purple: #6A5AF9;
-      --purple-bg: #EEEBFF;
-      --glow1: rgba(26, 167, 236, 0.12);
-      --glow2: rgba(18, 163, 107, 0.08);
+    :root[data-theme="light"] {
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --surface-2: #F1F4F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-2: #334155;
+      --muted: #64748B;
+      --accent: #0284C7;
+      --accent-hover: #0369A1;
+      --accent-ink: #FFFFFF;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --accent-soft: #E0F2FE;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(680px 360px at 85% -5%, var(--glow1), transparent 65%),
-        radial-gradient(560px 320px at 10% 15%, var(--glow2), transparent 65%),
-        var(--bg);
+      font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-      transition: background .25s ease, color .25s ease;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 56px; }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      background: color-mix(in srgb, var(--card) 84%, transparent);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 20px; padding: 10px 16px;
-      position: sticky; top: 12px; z-index: 20;
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: .3px; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #4CC3FF, #1AA7EC);
-      color: #04202E; display: grid; place-items: center; font-weight: 900; font-size: 18px;
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .theme-btn {
-      background: var(--card2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 99px; padding: 7px 14px; font-family: inherit; font-weight: 700;
-      font-size: 13px; cursor: pointer;
-    }
-    .hero { text-align: center; padding: 36px 8px 26px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 99px; padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: var(--primary);
-      margin-bottom: 14px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 4px rgba(61,220,151,.2); }
-    h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 900; line-height: 1.25; margin-bottom: 10px; }
-    .hero p { color: var(--muted); max-width: 580px; margin: 0 auto 18px; font-size: 15px; }
-    .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .trust span {
-      background: var(--card); border: 1px solid var(--border); border-radius: 99px;
-      padding: 5px 12px; font-size: 12px; color: var(--muted); font-weight: 700;
-    }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px; margin-top: 22px;
-    }
-    .app-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
-      padding: 22px; display: flex; flex-direction: column; position: relative; overflow: hidden;
-      transition: transform .18s ease, border-color .18s ease;
-    }
-    .app-card:hover { transform: translateY(-2px); }
-    .app-card.pro { border-color: rgba(76, 195, 255, .36); }
-    .app-card.sub { border-color: rgba(61, 220, 151, .36); }
-    .strip { position: absolute; top: 0; right: 0; left: 0; height: 4px; }
-    .pro .strip { background: linear-gradient(90deg, #4CC3FF, #6A5AF9); }
-    .sub .strip { background: linear-gradient(90deg, #3DDC97, #1AA7EC); }
-    .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .app-icon {
-      width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center;
-      font-size: 26px; font-weight: 900; flex-shrink: 0;
-    }
-    .pro .app-icon { background: linear-gradient(135deg, #4CC3FF, #1AA7EC); color: #04202E; }
-    .sub .app-icon { background: linear-gradient(135deg, #3DDC97, #12A36B); color: #04202E; }
-    .app-title { font-size: 21px; font-weight: 900; direction: ltr; text-align: right; }
-    .app-sub { font-size: 13px; color: var(--muted); font-weight: 700; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .badge {
-      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
-      background: var(--card2); color: var(--muted); border: 1px solid var(--border);
-    }
-    .badge.ltr { direction: ltr; }
-    .badge.sky { color: var(--primary); background: rgba(76,195,255,.12); border-color: rgba(76,195,255,.3); }
-    .badge.grn { color: var(--green); background: var(--green-bg); border-color: rgba(61,220,151,.3); }
-    .badge.purp { color: var(--purple); background: var(--purple-bg); border-color: rgba(139,124,255,.35); }
-    .desc { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-    .features { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; flex: 1; }
-    .features li {
-      background: var(--card2); border-radius: 13px; padding: 9px 12px;
-      font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px;
-    }
-    .check { color: var(--green); font-weight: 900; }
-    .pro .check { color: var(--primary); }
-    .actions-col { display: grid; gap: 8px; }
-    .actions { display: flex; gap: 8px; }
-    .btn {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      text-decoration: none; border: none; border-radius: 15px; padding: 13px 15px;
-      font-family: inherit; font-size: 14.5px; font-weight: 900; cursor: pointer;
-      transition: transform .12s ease, opacity .15s ease;
-    }
-    .btn:active { transform: scale(.98); }
-    .btn-pro { background: linear-gradient(135deg, #4CC3FF, #1AA7EC); color: #04202E; }
-    .btn-sub { background: linear-gradient(135deg, #3DDC97, #12A36B); color: #04202E; }
-    .btn-web {
-      background: var(--purple-bg); color: var(--purple);
-      border: 1px solid rgba(139, 124, 255, .45);
-    }
-    .btn-web-solid {
-      background: linear-gradient(135deg, #6A5AF9, #4CC3FF); color: #FFFFFF;
-    }
-    .btn-share {
-      flex: 0 0 auto; background: var(--card2); color: var(--text);
-      border: 1px solid var(--border); padding: 13px 15px; font-size: 14px;
-    }
-    /* بطاقة نسخة الويب العريضة للابتوب والآيفون */
-    .web-card {
-      margin-top: 16px;
-      background: var(--card);
-      border: 1px solid rgba(139, 124, 255, .4);
-      border-radius: 24px;
-      padding: 20px 22px;
-      position: relative;
-      overflow: hidden;
+    .topbar-in {
+      height: 64px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .web-card .strip { background: linear-gradient(90deg, #6A5AF9, #4CC3FF); }
-    .web-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
-    .web-icon {
-      width: 56px; height: 56px; border-radius: 17px; flex-shrink: 0;
-      background: linear-gradient(135deg, #6A5AF9, #4CC3FF);
-      color: #FFFFFF; display: grid; place-items: center; font-size: 26px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
     }
-    .web-title { font-size: 19px; font-weight: 900; }
-    .web-desc { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-    .web-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .support {
-      margin-top: 16px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 18px 20px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
-    .support h3 { font-size: 16px; font-weight: 800; }
-    .support p { font-size: 13px; color: var(--muted); }
-    .wa-btn {
-      text-decoration: none; background: var(--green-bg); color: var(--green);
-      border: 1px solid var(--green); border-radius: 14px; padding: 10px 18px;
-      font-weight: 800; font-size: 14px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
     }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+    .btn-nav {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav:hover { background: var(--accent-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 42px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .btn-green {
+      background: var(--green);
+      color: #041A0F;
+    }
+    .btn-sm {
+      height: 40px;
+      padding: 0 14px;
+      font-size: 13.5px;
+      border-radius: 10px;
+    }
+    .hero-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Right summary panel */
+    .release-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .rp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rp-head b { font-size: 14px; font-weight: 600; }
+    .rp-live {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .rp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rp-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .rp-row span { color: var(--muted); }
+    .rp-row b { font-weight: 600; direction: ltr; }
+
+    /* Systems strip */
+    .systems {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .systems-in {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .systems-lbl {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .sys-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sys-chip {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    /* Sections */
+    .section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); }
+
+    /* App cards */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .app-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .app-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .app-name { font-size: 19px; font-weight: 700; direction: ltr; text-align: right; line-height: 1.2; }
+    .app-role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .ver-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 7px;
+      direction: ltr;
+      white-space: nowrap;
+    }
+    .app-desc {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-bottom: 16px;
+    }
+    .feat-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+    .feat-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .app-card.sub .feat-list svg { color: var(--green); }
+    .card-actions {
+      display: grid;
+      gap: 8px;
+    }
+    .card-actions-row {
+      display: flex;
+      gap: 8px;
+    }
+    .card-actions-row .btn:first-child { flex: 1; }
+
+    /* Platforms guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .guide-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .guide-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .guide-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    details.faq-item summary {
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 42px;
+    }
+    .foot-in {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .foot-links a:hover { color: var(--text); }
+
     .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 12px;
-      font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: .22s ease; z-index: 50;
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 12.5px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .apps-grid, .guide-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 40px 0 32px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="nav">
-      <div class="brand">
-        <div class="brand-mark">H</div>
+  <header class="topbar">
+    <div class="container topbar-in">
+      <a class="brand" href="#">
+        <img src="./icon.png" alt="HARON NET" />
         <span>HARON NET</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل">
+        <a href="#apps">التطبيقات</a>
+        <a href="#platforms">الآيفون والكمبيوتر</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-toggle" id="themeBtn" type="button" aria-label="تبديل المظهر" onclick="toggleTheme()">
+          <svg id="themeIco" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <a class="btn-nav" href="https://haron-net.github.io/HARON-NET-SAS4-WEB/" target="_blank" rel="noopener">فتح نسخة الويب</a>
       </div>
-      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ فاتح</button>
-    </nav>
+    </div>
+  </header>
 
-    <header class="hero">
-      <div class="pill"><span class="dot"></span> المنصة الرسمية · Android & Web</div>
-      <h1>تطبيقات HARON NET</h1>
-      <p>أحدث إصدارات تطبيقي HARON NET PRO للوكلاء و HARON NET للمشتركين، مع نسخة ويب مباشرة تعمل على اللابتوب والآيفون.</p>
-      <div class="trust">
-        <span>⚡ تحميل APK مباشر</span>
-        <span>💻 نسخة ويب للابتوب والآيفون</span>
-        <span>🔄 أحدث إصدار دائماً</span>
-      </div>
-    </header>
-
-    <main>
-      <div class="grid">
-        <!-- 1. HARON NET PRO -->
-        <article class="app-card pro">
-          <div class="strip"></div>
-          <div class="app-head">
-            <div class="app-icon">⚡</div>
-            <div>
-              <div class="app-title">HARON NET PRO</div>
-              <div class="app-sub">تطبيق الوكلاء وأصحاب الأبراج</div>
-            </div>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> الإصدار الرسمي · Android و Web</div>
+          <h1>إدارة شبكات الإنترنت والمشتركين من مكان واحد</h1>
+          <p class="hero-lead">
+            منصة HARON NET PRO مصممة لوكلاء الإنترنت وأصحاب الأبراج في العراق لإدارة المشتركين، التفعيلات، الديون، أجهزة البث، وتطبيق المشتركين من الهاتف أو المتصفح.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/HARON-NET/HARON-NET-SAS4/releases/latest/download/HARON_NET_SAS4.apk" onclick="showToast('بدأ تنزيل HARON NET PRO...')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              تحميل HARON NET PRO للأندرويد
+            </a>
+            <a class="btn btn-secondary" href="https://haron-net.github.io/HARON-NET-SAS4-WEB/" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              الدخول لنسخة الويب (لابتوب / آيفون)
+            </a>
           </div>
-          <div class="badges">
-            <span class="badge sky">أندرويد · ويب</span>
-            <span class="badge ltr" id="proVer">أحدث إصدار</span>
-            <span class="badge ltr" id="proSize" style="display:none"></span>
-          </div>
-          <p class="desc">إدارة متكاملة لشبكتك من الهاتف أو المتصفح: تفعيل وتجديد المشتركين، مراقبة أجهزة البث، إدارة الديون، وتنبيهات واتساب.</p>
-          <ul class="features">
-            <li><span class="check">✓</span> دعم SAS4 والوطني FTTH وإيرثلنك في تطبيق واحد</li>
-            <li><span class="check">✓</span> مراقبة أجهزة MikroTik وUBNT وMimosa لحظياً</li>
-            <li><span class="check">✓</span> المساعد الذكي AI وتنبيهات واتساب والقوالب</li>
-          </ul>
-          <div class="actions-col">
-            <div class="actions">
-              <a class="btn btn-pro" href="https://github.com/HARON-NET/HARON-NET-SAS4/releases/latest/download/HARON_NET_SAS4.apk" onclick="showToast('جاري بدء تحميل HARON NET PRO...')">⬇ تحميل للأندرويد (APK)</a>
-              <button class="btn btn-share" onclick="shareSite('HARON NET PRO')" title="مشاركة">مشاركة</button>
-            </div>
-            <a class="btn btn-web" href="https://haron-net.github.io/HARON-NET-SAS4-WEB/" target="_blank" rel="noopener">🌐 فتح نسخة الويب (لابتوب / آيفون)</a>
-          </div>
-        </article>
-
-        <!-- 2. HARON NET -->
-        <article class="app-card sub">
-          <div class="strip"></div>
-          <div class="app-head">
-            <div class="app-icon">🌐</div>
-            <div>
-              <div class="app-title">HARON NET</div>
-              <div class="app-sub">تطبيق المشتركين</div>
-            </div>
-          </div>
-          <div class="badges">
-            <span class="badge grn">أندرويد · مشتركين</span>
-            <span class="badge ltr" id="subVer">أحدث إصدار</span>
-            <span class="badge ltr" id="subSize" style="display:none"></span>
-          </div>
-          <p class="desc">واجهة سريعة وبسيطة للمشترك لمتابعة حالة اشتراكه اليومي، الأيام المتبقية، واستلام التنبيهات والتواصل مع الدعم.</p>
-          <ul class="features">
-            <li><span class="check">✓</span> عرض حالة الاشتراك وتاريخ الانتهاء والأيام المتبقية</li>
-            <li><span class="check">✓</span> تنبيهات فورية قبل انتهاء الاشتراك</li>
-            <li><span class="check">✓</span> خفيف وسريع مع تواصل مباشر مع الوكيل</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-sub" href="https://github.com/HARON-NET/HARON-NET/releases/latest/download/HARON_NET.apk" onclick="showToast('جاري بدء تحميل HARON NET...')">⬇ تحميل HARON NET</a>
-            <button class="btn btn-share" onclick="shareSite('HARON NET')" title="مشاركة">مشاركة</button>
-          </div>
-        </article>
-      </div>
-
-      <!-- بطاقة نسخة الويب المباشرة (للكمبيوتر والآيفون) -->
-      <section class="web-card">
-        <div class="strip"></div>
-        <div class="web-info">
-          <div class="web-icon">💻</div>
-          <div>
-            <div class="badges" style="margin-bottom:6px">
-              <span class="badge purp">نسخة الويب المباشرة</span>
-              <span class="badge">Windows · Mac · iPhone</span>
-            </div>
-            <div class="web-title">HARON NET PRO — نسخة الويب</div>
-            <div class="web-desc">افتح لوحة إدارة الوكلاء مباشرةً من متصفح اللابتوب أو الآيفون بدون الحاجة لتثبيت ملف APK.</div>
+          <div class="hero-meta">
+            <span>تحديث تلقائي لروابط GitHub Releases</span>
+            <span>·</span>
+            <span>تجربة مجانية 30 يوماً للوكلاء الجدد</span>
           </div>
         </div>
-        <div class="web-actions">
-          <a class="btn btn-web-solid" href="https://haron-net.github.io/HARON-NET-SAS4-WEB/" target="_blank" rel="noopener">🚀 فتح نسخة الويب</a>
-          <button class="btn btn-share" onclick="copyWebLink()">📋 نسخ الرابط</button>
-        </div>
-      </section>
-    </main>
 
-    <section class="support" id="supportBox">
-      <div>
-        <h3>هل تحتاج مساعدة أو تفعيل اشتراك؟</h3>
-        <p>تواصل معنا مباشرة عبر واتساب للدعم الفني وتفعيل حسابات الوكلاء.</p>
+        <aside class="release-panel" aria-label="حالة الإصدارات">
+          <div class="rp-head">
+            <b>معلومات الإصدارات الحالية</b>
+            <span class="rp-live">متاح الآن</span>
+          </div>
+          <div class="rp-row">
+            <span>HARON NET PRO (وكلاء)</span>
+            <b id="heroProVer">Latest</b>
+          </div>
+          <div class="rp-row">
+            <span>حجم تطبيق الوكلاء</span>
+            <b id="heroProSize">—</b>
+          </div>
+          <div class="rp-row">
+            <span>HARON NET (مشتركين)</span>
+            <b id="heroSubVer">Latest</b>
+          </div>
+          <div class="rp-row">
+            <span>نسخة الويب (PWA)</span>
+            <b>Windows · Mac · iOS</b>
+          </div>
+        </aside>
       </div>
-      <a class="wa-btn" href="https://wa.me/" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
     </section>
 
-    <footer>© 2026 HARON NET — جميع الحقوق محفوظة</footer>
-  </div>
+    <section class="systems" aria-label="الأنظمة المدعومة">
+      <div class="container systems-in">
+        <span class="systems-lbl">يعمل مباشرةً مع أنظمة وأجهزة:</span>
+        <div class="sys-list">
+          <span class="sys-chip">SAS4</span>
+          <span class="sys-chip">المشروع الوطني FTTH</span>
+          <span class="sys-chip">Earthlink</span>
+          <span class="sys-chip">MikroTik</span>
+          <span class="sys-chip">Ubiquiti (UBNT)</span>
+          <span class="sys-chip">Mimosa</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>التطبيقات الرسمية</h2>
+          <p>اختر النسخة المناسبة: تطبيق الوكلاء لإدارة الشبكة، أو تطبيق المشتركين لمتابعة الاشتراك والتنبيهات.</p>
+        </div>
+
+        <div class="apps-grid">
+          <!-- HARON NET PRO -->
+          <article class="app-card">
+            <div class="app-card-top">
+              <div class="app-id">
+                <div class="app-logo"><img src="./icon.png" alt="HARON NET PRO" /></div>
+                <div>
+                  <div class="app-name">HARON NET PRO</div>
+                  <div class="app-role">للوكلاء وأصحاب الأبراج</div>
+                </div>
+              </div>
+              <span class="ver-tag" id="proMeta">APK</span>
+            </div>
+            <p class="app-desc">
+              لوحة تحكم كاملة لإدارة المشتركين والتفعيلات والديون وأجهزة الشبكة، متوفرة كتطبيق أندرويد ونسخة ويب متزامنة سحابياً.
+            </p>
+            <ul class="feat-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>إدارة بوابات SAS4 والوطني FTTH وإيرثلنك والتبديل بينها من حساب واحد</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>تفعيل وتجديد الباقات، الإيداع المالي الذاتي، وسجل ديون متزامن سحابياً</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>تنبيهات واتساب التلقائية لقرب الانتهاء ومراقبة أجهزة MikroTik وUBNT وMimosa</span>
+              </li>
+            </ul>
+            <div class="card-actions">
+              <div class="card-actions-row">
+                <a class="btn btn-primary" href="https://github.com/HARON-NET/HARON-NET-SAS4/releases/latest/download/HARON_NET_SAS4.apk" onclick="showToast('بدأ تنزيل HARON NET PRO...')">تحميل APK للأندرويد</a>
+                <button class="btn btn-secondary btn-sm" style="height:46px" type="button" onclick="shareLink('HARON NET PRO', window.location.href)">مشاركة</button>
+              </div>
+              <div class="card-actions-row">
+                <a class="btn btn-secondary" href="https://haron-net.github.io/HARON-NET-SAS4-WEB/" target="_blank" rel="noopener">فتح نسخة الويب (لابتوب / آيفون)</a>
+                <button class="btn btn-secondary btn-sm" style="height:46px" type="button" onclick="copyText('https://haron-net.github.io/HARON-NET-SAS4-WEB/', 'تم نسخ رابط نسخة الويب')">نسخ الرابط</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- HARON NET Subscribers -->
+          <article class="app-card sub">
+            <div class="app-card-top">
+              <div class="app-id">
+                <div class="app-logo" style="color:var(--green)">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="20" r="1.2" fill="currentColor"></circle></svg>
+                </div>
+                <div>
+                  <div class="app-name">HARON NET</div>
+                  <div class="app-role">تطبيق المشتركين</div>
+                </div>
+              </div>
+              <span class="ver-tag" id="subMeta">APK</span>
+            </div>
+            <p class="app-desc">
+              تطبيق خفيف يربط المشترك بشبكتك عبر «كود الشبكة» لمتابعة اشتراكه واستلام التبليغات دون الحاجة للاتصال المتكرر.
+            </p>
+            <ul class="feat-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>عرض الأيام المتبقية وتاريخ انتهاء الاشتراك وحالة الاتصال والباقة الحالية</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>استلام التبليغات وإشعارات الصيانة والتذكير قبل انتهاء الاشتراك</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>عرض اسم شبكتك وأرقام الدعم والواتساب الخاصة بك مباشرةً داخل التطبيق</span>
+              </li>
+            </ul>
+            <div class="card-actions">
+              <div class="card-actions-row">
+                <a class="btn btn-green" href="https://github.com/HARON-NET/HARON-NET/releases/latest/download/HARON_NET.apk" onclick="showToast('بدأ تنزيل HARON NET...')">تحميل تطبيق المشتركين (APK)</a>
+                <button class="btn btn-secondary btn-sm" style="height:46px" type="button" onclick="copyText('https://github.com/HARON-NET/HARON-NET/releases/latest/download/HARON_NET.apk', 'تم نسخ رابط تحميل تطبيق المشتركين')">نسخ الرابط</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>التشغيل على جميع الأجهزة</h2>
+          <p>نفس الحساب والديون والمشتركين بتجربة مصمّمة لحجم كل شاشة.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <h3>أجهزة أندرويد</h3>
+            <p>حمّل ملف الـ APK مباشرةً من الأعلى وثبّته على هاتفك للحصول على كامل أدوات التحكم والربط المحلي بأجهزة البث.</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="3"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <h3>الآيفون والآيباد (iOS)</h3>
+            <p>افتح نسخة الويب من متصفح Safari ثم اختر «مشاركة ← إضافة إلى الشاشة الرئيسية» ليعمل كتطبيق مستقل بشاشة كاملة.</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3>ويندوز وماك (Desktop)</h3>
+            <p>افتح نسخة الويب من Chrome أو Edge أو Safari؛ تتكيّف الواجهة تلقائياً بقائمة جانبية وشبكة بطاقات متعددة الأعمدة واختصارات لوحة مفاتيح.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" style="border-bottom:none">
+      <div class="container">
+        <div class="sec-head">
+          <h2>أسئلة متكررة</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>هل روابط التحميل هنا دائماً على آخر إصدار؟</summary>
+            <p>نعم، الروابط مرتبطة مباشرةً بـ GitHub Releases بحيث يحمّل الزائر أحدث إصدار منشور تلقائياً دون الحاجة لتغيير الروابط.</p>
+          </details>
+          <details class="faq-item">
+            <summary>هل يمكن تشغيل نفس اشتراكي على الهاتف والكمبيوتر معاً؟</summary>
+            <p>يمكن ذلك حسب عدد الأجهزة المسموح به في اشتراكك. في التجربة المجانية (30 يوماً) يكون الاشتراك لجهاز واحد، وعند الترقية يمكنك تفعيل جهازين أو أكثر بنفس المفتاح ومزامنة الديون سحابياً.</p>
+          </details>
+          <details class="faq-item">
+            <summary>كيف يربط المشترك تطبيقه بشبكتي؟</summary>
+            <p>من داخل تطبيق HARON NET PRO افتح بطاقة «تطبيق المشتركين» في الشاشة الرئيسية واضغط «مزامنة» للحصول على كود شبكتك، ثم شارك رابط تطبيق المشتركين والكود مع مشتركيك.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--border)">
+    <div class="container foot-in">
+      <span>© 2026 HARON NET. جميع الحقوق محفوظة.</span>
+      <div class="foot-links">
+        <a href="https://haron-net.github.io/HARON-NET-SAS4-WEB/" target="_blank" rel="noopener">نسخة الويب</a>
+        <a href="https://haron-net.github.io/HARON-NET-SAS4-WEB/about.html" target="_blank" rel="noopener">عن المنصة</a>
+        <a id="waFootLink" href="https://wa.me/" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">الدعم عبر واتساب</a>
+      </div>
+    </div>
+  </footer>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const WEB_URL = "https://haron-net.github.io/HARON-NET-SAS4-WEB/";
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => t.classList.remove("show"), 2000);
+      window.__t = setTimeout(() => t.classList.remove("show"), 2200);
     }
-    function copyWebLink() {
+    function copyText(text, label) {
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(WEB_URL).then(() => showToast("تم نسخ رابط نسخة الويب"));
+        navigator.clipboard.writeText(text).then(() => showToast(label || "تم النسخ")).catch(() => showToast(text));
       } else {
-        showToast(WEB_URL);
+        showToast(text);
       }
     }
-    function shareSite(appName) {
-      const url = window.location.href;
+    function shareLink(title, url) {
       if (navigator.share) {
-        navigator.share({ title: appName, text: "حمّل " + appName + " من الموقع الرسمي:", url }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(() => showToast("تم نسخ رابط الموقع للمشاركة"));
+        navigator.share({ title, text: title + " — الرابط الرسمي:", url }).catch(() => {});
+      } else {
+        copyText(url, "تم نسخ رابط الموقع");
       }
+    }
+    function applyTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", mode === "light" ? "#F6F8FB" : "#0B0F17");
+      localStorage.setItem("hn_site_theme", mode);
     }
     function toggleTheme() {
-      const isLight = document.body.classList.toggle("light");
-      document.getElementById("themeBtn").textContent = isLight ? "🌙 داكن" : "☀️ فاتح";
-      localStorage.setItem("hn_theme", isLight ? "light" : "dark");
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "light" ? "dark" : "light");
     }
-    if (localStorage.getItem("hn_theme") === "light") toggleTheme();
-    if (!"") document.getElementById("supportBox").style.display = "none";
+    applyTheme(localStorage.getItem("hn_site_theme") === "light" ? "light" : "dark");
+    if (!"") {
+      const wf = document.getElementById("waFootLink");
+      if (wf) wf.style.display = "none";
+    }
 
-    async function loadReleaseMeta(repo, apkName, verId, sizeId) {
+    async function loadRelease(repo, apkName, heroVerId, heroSizeId, cardMetaId) {
       try {
         const res = await fetch("https://api.github.com/repos/" + repo + "/releases/latest");
         if (!res.ok) return;
         const data = await res.json();
-        if (data.tag_name) document.getElementById(verId).textContent = data.tag_name;
+        const ver = data.tag_name || "";
         const asset = (data.assets || []).find(a => a.name === apkName) || (data.assets || []).find(a => (a.name || "").endsWith(".apk"));
-        if (asset && asset.size) {
-          const sEl = document.getElementById(sizeId);
-          sEl.textContent = (asset.size / (1024 * 1024)).toFixed(1) + " MB";
-          sEl.style.display = "inline-block";
+        const mb = (asset && asset.size) ? (asset.size / (1024 * 1024)).toFixed(1) + " MB" : "";
+        if (ver && heroVerId) document.getElementById(heroVerId).textContent = ver;
+        if (mb && heroSizeId) document.getElementById(heroSizeId).textContent = mb;
+        if (cardMetaId && (ver || mb)) {
+          document.getElementById(cardMetaId).textContent = [ver, mb].filter(Boolean).join(" · ");
         }
       } catch (_) {}
     }
-    loadReleaseMeta("HARON-NET/HARON-NET-SAS4", "HARON_NET_SAS4.apk", "proVer", "proSize");
-    loadReleaseMeta("HARON-NET/HARON-NET", "HARON_NET.apk", "subVer", "subSize");
+    loadRelease("HARON-NET/HARON-NET-SAS4", "HARON_NET_SAS4.apk", "heroProVer", "heroProSize", "proMeta");
+    loadRelease("HARON-NET/HARON-NET", "HARON_NET.apk", "heroSubVer", null, "subMeta");
   </script>
 </body>
 </html>
