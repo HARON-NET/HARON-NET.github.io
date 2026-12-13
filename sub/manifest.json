@@ -1,0 +1,27 @@
+{
+  "name": "HARON NET — بوابة المشتركين",
+  "short_name": "HARON NET",
+  "description": "متابعة اشتراك الإنترنت، الأيام المتبقية، فحص السرعة والبنك، والتبليغات للآيفون والحاسبة.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

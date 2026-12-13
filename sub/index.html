@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>HARON NET — بوابة المشتركين</title>
+  <meta name="description" content="تابع اشتراك الإنترنت، الأيام المتبقية، فحص السرعة والبنك، والتبليغات مباشرة من الآيفون والحاسبة.">
+  <meta name="theme-color" content="#090D16" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HARON NET">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+  <!-- ==================== شاشة تسجيل دخول المشترك ==================== -->
+  <main id="loginView" class="auth-shell" style="display:none">
+    <div class="auth-card">
+      <div class="auth-top-row">
+        <div class="brand-mark">
+          <img src="./icon.png" alt="HARON NET" onerror="this.style.display='none'">
+          <div>
+            <h1>HARON NET</h1>
+            <p>بوابة المشتركين · آيفون وحاسبة</p>
+          </div>
+        </div>
+        <button type="button" class="icon-circle" id="authThemeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر">☀</button>
+      </div>
+
+      <div class="auth-hero">
+        <b>تابع اشتراكك بلمسة واحدة</b>
+        <span>أدخل كود الشبكة (الوكيل) واسم المستخدم الخاص بك لعرض الأيام المتبقية، الباقة، التبليغات، وفحص سرعة الاتصال.</span>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" autocomplete="on">
+        <div class="field-group">
+          <label for="inpAgentCode">كود الشبكة (الوكيل)</label>
+          <input id="inpAgentCode" type="text" dir="ltr" placeholder="مثال: HRN-1024" autocapitalize="characters" autocomplete="organization" required>
+        </div>
+
+        <div class="field-group">
+          <label for="inpUsername">اسم المستخدم (اليوزرنيم)</label>
+          <input id="inpUsername" type="text" dir="ltr" placeholder="مثال: ali_net" autocapitalize="none" autocorrect="off" autocomplete="username" required>
+        </div>
+
+        <div id="loginErrorBox" class="status-box err" style="display:none"></div>
+
+        <button id="btnLoginSubmit" type="submit" class="btn-primary-pill">
+          <span>تسجيل الدخول ومتابعة الاشتراك</span>
+        </button>
+      </form>
+
+      <div id="iosInstallHintLogin" class="ios-install-card" style="display:none">
+        <b>تثبيت سريع على الآيفون (iOS)</b>
+        <p>لإضافة البوابة كتطبيق على شاشتك الرئيسية: اضغط زر <b>المشاركة ⬆</b> أسفل Safari ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== التطبيق الرئيسي للمشترك ==================== -->
+  <div id="appView" class="app-shell" style="display:none">
+    <!-- الترويسة العلوية الثابتة -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-inline">
+          <img src="./icon.png" alt="" class="hdr-logo" onerror="this.style.display='none'">
+          <div class="hdr-meta">
+            <b id="hdrNetName">HARON NET</b>
+            <small id="hdrSubLine" dir="ltr">—</small>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button type="button" class="icon-circle" id="btnRefreshNow" onclick="syncNow(false)" title="تحديث البيانات">↻</button>
+          <button type="button" class="icon-circle" id="btnThemeToggle" onclick="toggleTheme()" title="تبديل المظهر">☀</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- تنبيه تثبيت الآيفون الذكي (قابل للإغلاق) -->
+    <div id="iosBanner" class="wrap-pad" style="display:none">
+      <div class="ios-install-card compact">
+        <div style="flex:1;min-width:0">
+          <b>ثبّت HARON NET على شاشة الآيفون</b>
+          <p>اضغط <b>المشاركة ⬆</b> في Safari ثم <b>«إضافة إلى الشاشة الرئيسية»</b> للفتح السريع بملء الشاشة.</p>
+        </div>
+        <button type="button" class="pill-mini" onclick="dismissIosBanner()">حسناً</button>
+      </div>
+    </div>
+
+    <!-- المحتوى المتجاوب -->
+    <main class="main-wrap">
+      <!-- ==================== التبويب 0: اشتراكي ==================== -->
+      <section id="paneSub" class="tab-pane active">
+        <div id="expiryAlertMount"></div>
+
+        <div class="desktop-grid-2">
+          <!-- العمود الأيمن: بطاقة البطل والحالة -->
+          <div class="col-stack">
+            <div id="subHeroCard" class="hero-card">
+              <div class="hero-top">
+                <span id="heroOnlineChip" class="hero-chip">● جاري الفحص</span>
+                <span id="heroAgentChip" class="hero-chip ltr">—</span>
+              </div>
+              <div class="hero-identity">
+                <div id="heroAvatar" class="hero-avatar">م</div>
+                <div class="hero-id-txt">
+                  <b id="heroFullName">—</b>
+                  <span id="heroUserTag" dir="ltr">—</span>
+                </div>
+              </div>
+              <div class="hero-days-row">
+                <div>
+                  <span id="heroDaysBig" class="days-big tnum">—</span>
+                  <span id="heroDaysUnit" class="days-unit">يوم متبقي</span>
+                </div>
+                <div class="hero-exp-col">
+                  <small>تاريخ الانتهاء</small>
+                  <b id="heroExpDate" class="tnum" dir="ltr">—</b>
+                </div>
+              </div>
+              <div class="cycle-track">
+                <div id="heroCycleFill" class="cycle-fill" style="width:0%"></div>
+              </div>
+              <div class="hero-cta-row">
+                <button type="button" id="btnHeroRenewWa" class="hero-btn-solid" onclick="openRenewWhatsApp()">طلب تجديد الاشتراك</button>
+                <button type="button" id="btnHeroCall" class="hero-btn-soft" onclick="callAgentNow()">اتصال بالوكيل</button>
+              </div>
+            </div>
+
+            <!-- شريط آخر تحديث + حالة المزامنة -->
+            <div id="syncFeedbackBar" class="sync-bar">
+              <span id="syncStatusTxt">جاهز</span>
+              <span id="syncTimeTxt" class="tnum">—</span>
+            </div>
+          </div>
+
+          <!-- العمود الأيسر: شبكة Bento 2×2 + تفاصيل الجلسة -->
+          <div class="col-stack">
+            <div class="kpi-grid-2">
+              <div class="kpi-tile blue">
+                <span>الباقة الحالية</span>
+                <b id="kpiProfile">—</b>
+              </div>
+              <div id="kpiFinanceTile" class="kpi-tile teal">
+                <span id="kpiFinanceLbl">الحالة المالية</span>
+                <b id="kpiFinanceVal" class="tnum">—</b>
+              </div>
+              <div class="kpi-tile plum">
+                <span>مدة الجلسة</span>
+                <b id="kpiUptime" class="tnum" dir="ltr">—</b>
+              </div>
+              <div class="kpi-tile slate" onclick="copyTextValue(document.getElementById('kpiIp').textContent, 'عنوان IP')">
+                <span>عنوان الآيبي (IP)</span>
+                <b id="kpiIp" class="tnum" dir="ltr">—</b>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-hd">
+                <b>تواصل سريع مع الإدارة</b>
+                <small id="agentContactHint">دعم فني وتجديد فوري</small>
+              </div>
+              <div class="quick-actions-row">
+                <button type="button" class="tonal-btn teal" onclick="openSupportWhatsApp()">محادثة واتساب</button>
+                <button type="button" class="tonal-btn blue" onclick="callAgentNow()">اتصال هاتفي</button>
+                <button type="button" class="tonal-btn neutral" onclick="copyUserCredentials()">نسخ اليوزر</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== التبويب 1: فحص الاتصال والراوتر ==================== -->
+      <section id="paneNet" class="tab-pane">
+        <div class="desktop-grid-2">
+          <!-- بطاقة البنك الحي -->
+          <div class="surface-card">
+            <div class="card-hd">
+              <div>
+                <b>قياس البنك والاستقرار الحي (Ping)</b>
+                <small>مناسب للألعاب والبث المباشر</small>
+              </div>
+              <button type="button" id="btnTogglePing" class="tonal-btn blue" onclick="toggleLivePing()">إيقاف</button>
+            </div>
+
+            <div class="ping-hero-row">
+              <div>
+                <span id="pingNowVal" class="ping-big tnum">—</span>
+                <span class="ping-unit">ms</span>
+              </div>
+              <span id="pingQualBadge" class="pill-badge neutral">جاري القياس...</span>
+            </div>
+
+            <canvas id="pingCanvas" class="ping-canvas" height="110"></canvas>
+
+            <div class="mini-stats-3">
+              <div class="mini-stat"><span>الأدنى</span><b id="pingMinVal" class="tnum">—</b></div>
+              <div class="mini-stat"><span>المتوسط</span><b id="pingAvgVal" class="tnum">—</b></div>
+              <div class="mini-stat"><span>التذبذب (Jitter)</span><b id="pingJitterVal" class="tnum">—</b></div>
+            </div>
+          </div>
+
+          <!-- بطاقة قياس سرعة التحميل والوصول للراوتر -->
+          <div class="col-stack">
+            <div class="surface-card">
+              <div class="card-hd">
+                <div>
+                  <b>فحص سرعة الإنترنت الفعلية</b>
+                  <small>قياس مباشر لسرعة التحميل من السيرفر</small>
+                </div>
+                <span id="spdStatePill" class="pill-badge neutral">جاهز</span>
+              </div>
+              <div class="spd-meter-box">
+                <b id="spdMbpsVal" class="tnum">0.0</b>
+                <span>Mbps</span>
+              </div>
+              <div class="cycle-track" style="margin-bottom:12px">
+                <div id="spdProgFill" class="cycle-fill sky" style="width:0%"></div>
+              </div>
+              <button type="button" id="btnStartSpeed" class="btn-primary-pill" onclick="runSpeedTest()">ابدأ فحص السرعة الآن</button>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-hd">
+                <div>
+                  <b>الوصول السريع للراوتر المنزلي</b>
+                  <small>افتح صفحة إعدادات الواي فاي مباشرة</small>
+                </div>
+              </div>
+              <div class="router-grid">
+                <a class="router-chip" href="http://192.168.0.1" target="_blank" rel="noopener"><b>TP-Link / Tenda</b><small dir="ltr">192.168.0.1</small></a>
+                <a class="router-chip" href="http://192.168.1.1" target="_blank" rel="noopener"><b>Huawei / ZTE</b><small dir="ltr">192.168.1.1</small></a>
+                <a class="router-chip" href="http://192.168.31.1" target="_blank" rel="noopener"><b>Xiaomi</b><small dir="ltr">192.168.31.1</small></a>
+                <a class="router-chip" href="http://192.168.88.1" target="_blank" rel="noopener"><b>MikroTik</b><small dir="ltr">192.168.88.1</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== التبويب 2: التبليغات ==================== -->
+      <section id="paneNotices" class="tab-pane">
+        <div class="notices-top-row">
+          <div>
+            <b>التبليغات والإشعارات</b>
+            <small id="noticesCountSub">0 إشعار</small>
+          </div>
+          <button type="button" class="tonal-btn neutral" onclick="markAllNoticesRead()">تحديد الكل كمقروء</button>
+        </div>
+        <div id="noticesList" class="grouped-list"></div>
+      </section>
+
+      <!-- ==================== التبويب 3: الحساب والتطبيق ==================== -->
+      <section id="paneAccount" class="tab-pane">
+        <div class="desktop-grid-2">
+          <div class="col-stack">
+            <div class="sec-label">بيانات الحساب المحفوظة</div>
+            <div class="grouped-list">
+              <div class="g-row"><span>الشبكة</span><b id="accNetName">—</b></div>
+              <div class="g-row"><span>كود الوكيل</span><b id="accAgentCode" dir="ltr">—</b></div>
+              <div class="g-row"><span>اسم المشترك</span><b id="accSubName">—</b></div>
+              <div class="g-row"><span>اليوزرنيم</span><b id="accUsername" dir="ltr">—</b></div>
+            </div>
+
+            <div class="sec-label">مشاركة رابط البوابة</div>
+            <div class="surface-card">
+              <p class="muted-p">شارك رابط البوابة المباشر مع كود شبكتك جاهزاً ليدخل مشتركو الآيفون والحاسبة فوراً:</p>
+              <div id="shareAgentUrlBox" class="code-pill" dir="ltr">—</div>
+              <div class="quick-actions-row" style="margin-top:10px">
+                <button type="button" class="tonal-btn blue" onclick="copySharePortalLink()">نسخ الرابط</button>
+                <button type="button" class="tonal-btn teal" onclick="sharePortalLinkNative()">مشاركة الرابط</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="sec-label">المظهر والتطبيق</div>
+            <div class="grouped-list">
+              <button type="button" class="g-row clickable" onclick="toggleTheme()">
+                <span>مظهر الواجهة</span>
+                <b id="accThemeLbl">الوضع الداكن</b>
+              </button>
+              <a class="g-row clickable" href="https://github.com/HARON-NET/HARON-NET/releases/latest/download/HARON_NET.apk" target="_blank" rel="noopener">
+                <span>تحميل تطبيق الأندرويد (APK)</span>
+                <b style="color:var(--accent)">تحميل ‹</b>
+              </a>
+              <button type="button" class="g-row clickable danger-row" onclick="logoutSubscriber()">
+                <span>تبديل الحساب / تسجيل الخروج</span>
+                <b>خروج ‹</b>
+              </button>
+            </div>
+
+            <div class="ios-install-card">
+              <b>طريقة التثبيت على الآيفون (iOS)</b>
+              <p>1. افتح هذا الرابط في متصفح <b>Safari</b>.<br>2. اضغط زر <b>المشاركة ⬆</b> أسفل الشاشة.<br>3. اختر <b>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</b> ثم <b>إضافة</b>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- شريط التنقل السفلي العائم -->
+    <nav class="bottom-dock" aria-label="التنقل الرئيسي">
+      <button type="button" class="dock-btn active" data-tab="0" onclick="switchTab(0)">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"></path><path d="M9.5 21v-6h5v6"></path></svg>
+        <span>اشتراكي</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="1" onclick="switchTab(1)">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+        <span>الفحص</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="2" onclick="switchTab(2)">
+        <span id="navUnreadDot" class="dock-badge" style="display:none">0</span>
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span>التبليغات</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="3" onclick="switchTab(3)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"></path></svg>
+        <span>الحساب</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toastEl" class="toast-pill"></div>
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
