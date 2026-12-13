@@ -1,5 +1,5 @@
-const CACHE_NAME = "haron-sub-pwa-v3";
-const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./icon.png"];
+const CACHE_NAME = "haron-sub-pwa-v4";
+const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./icon.png", "./sub-icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
