@@ -429,8 +429,8 @@ function renderDashboard() {
   document.getElementById("accAgentCode").textContent = c.agentCode;
   document.getElementById("accSubName").textContent = dispName;
   document.getElementById("accUsername").textContent = c.pppUser;
-  const shareUrl = `${location.origin}${location.pathname}?code=${encodeURIComponent(c.agentCode)}`;
-  document.getElementById("shareAgentUrlBox").textContent = shareUrl;
+  const shareEl = document.getElementById("shareAgentUrlBox");
+  if (shareEl) shareEl.textContent = `${location.origin}${location.pathname}?code=${encodeURIComponent(c.agentCode)}`;
 
   renderSentRequests();
   renderNotices();
