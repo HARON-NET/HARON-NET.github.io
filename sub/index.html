@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>HARON NET — بوابة المشتركين</title>
-  <meta name="description" content="تابع اشتراك الإنترنت، الأيام المتبقية، فحص السرعة والبنك، والتبليغات مباشرة من الآيفون والحاسبة.">
+  <meta name="description" content="تابع اشتراك الإنترنت، أرسل طلبات التجديد المباشرة، افحص السرعة والبنك من الآيفون والحاسبة.">
   <meta name="theme-color" content="#090D16" id="metaThemeColor">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
   <!-- ==================== شاشة تسجيل دخول المشترك ==================== -->
@@ -33,8 +33,8 @@
       </div>
 
       <div class="auth-hero">
-        <b>تابع اشتراكك بلمسة واحدة</b>
-        <span>أدخل كود الشبكة (الوكيل) واسم المستخدم الخاص بك لعرض الأيام المتبقية، الباقة، التبليغات، وفحص سرعة الاتصال.</span>
+        <b>تابع اشتراكك وجدّد بضغطة واحدة</b>
+        <span>أدخل كود الشبكة (الوكيل) واسم المستخدم الخاص بك لعرض الأيام المتبقية، إرسال طلب تجديد مباشر للوكيل، وفحص السرعة والبنك.</span>
       </div>
 
       <form id="loginForm" onsubmit="handleLoginSubmit(event)" autocomplete="on">
@@ -64,7 +64,6 @@
 
   <!-- ==================== التطبيق الرئيسي للمشترك ==================== -->
   <div id="appView" class="app-shell" style="display:none">
-    <!-- الترويسة العلوية الثابتة -->
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-inline">
@@ -81,7 +80,6 @@
       </div>
     </header>
 
-    <!-- تنبيه تثبيت الآيفون الذكي (قابل للإغلاق) -->
     <div id="iosBanner" class="wrap-pad" style="display:none">
       <div class="ios-install-card compact">
         <div style="flex:1;min-width:0">
@@ -92,14 +90,12 @@
       </div>
     </div>
 
-    <!-- المحتوى المتجاوب -->
     <main class="main-wrap">
       <!-- ==================== التبويب 0: اشتراكي ==================== -->
       <section id="paneSub" class="tab-pane active">
         <div id="expiryAlertMount"></div>
 
         <div class="desktop-grid-2">
-          <!-- العمود الأيمن: بطاقة البطل والحالة -->
           <div class="col-stack">
             <div id="subHeroCard" class="hero-card">
               <div class="hero-top">
@@ -127,19 +123,29 @@
                 <div id="heroCycleFill" class="cycle-fill" style="width:0%"></div>
               </div>
               <div class="hero-cta-row">
-                <button type="button" id="btnHeroRenewWa" class="hero-btn-solid" onclick="openRenewWhatsApp()">طلب تجديد الاشتراك</button>
-                <button type="button" id="btnHeroCall" class="hero-btn-soft" onclick="callAgentNow()">اتصال بالوكيل</button>
+                <button type="button" id="btnHeroRenewDirect" class="hero-btn-solid" onclick="openRequestModal('renew_cash')">طلب تجديد مباشر</button>
+                <button type="button" id="btnHeroOutage" class="hero-btn-soft" onclick="openRequestModal('outage')">بلاغ انقطاع / دعم</button>
               </div>
             </div>
 
-            <!-- شريط آخر تحديث + حالة المزامنة -->
             <div id="syncFeedbackBar" class="sync-bar">
               <span id="syncStatusTxt">جاهز</span>
               <span id="syncTimeTxt" class="tnum">—</span>
             </div>
+
+            <!-- آخر الطلبات المرسلة للوكيل -->
+            <div id="sentReqsCard" class="surface-card" style="display:none">
+              <div class="card-hd">
+                <div>
+                  <b>آخر طلباتك المرسلة للوكيل</b>
+                  <small>تصل مباشرةً إلى صندوق الطلبات عند الوكيل</small>
+                </div>
+                <button type="button" class="tonal-btn blue" style="flex:0;padding:6px 12px" onclick="openRequestModal('renew_cash')">+ طلب جديد</button>
+              </div>
+              <div id="sentReqsList" class="grouped-list"></div>
+            </div>
           </div>
 
-          <!-- العمود الأيسر: شبكة Bento 2×2 + تفاصيل الجلسة -->
           <div class="col-stack">
             <div class="kpi-grid-2">
               <div class="kpi-tile blue">
@@ -166,8 +172,8 @@
                 <small id="agentContactHint">دعم فني وتجديد فوري</small>
               </div>
               <div class="quick-actions-row">
-                <button type="button" class="tonal-btn teal" onclick="openSupportWhatsApp()">محادثة واتساب</button>
-                <button type="button" class="tonal-btn blue" onclick="callAgentNow()">اتصال هاتفي</button>
+                <button type="button" class="tonal-btn teal" onclick="openRenewWhatsApp()">واتساب الوكيل</button>
+                <button type="button" id="btnQuickCall" class="tonal-btn blue" onclick="callAgentNow()">اتصال هاتفي</button>
                 <button type="button" class="tonal-btn neutral" onclick="copyUserCredentials()">نسخ اليوزر</button>
               </div>
             </div>
@@ -178,16 +184,14 @@
       <!-- ==================== التبويب 1: فحص الاتصال والراوتر ==================== -->
       <section id="paneNet" class="tab-pane">
         <div class="desktop-grid-2">
-          <!-- بطاقة البنك الحي -->
           <div class="surface-card">
             <div class="card-hd">
               <div>
                 <b>قياس البنك والاستقرار الحي (Ping)</b>
                 <small>مناسب للألعاب والبث المباشر</small>
               </div>
-              <button type="button" id="btnTogglePing" class="tonal-btn blue" onclick="toggleLivePing()">إيقاف</button>
+              <button type="button" id="btnTogglePing" class="tonal-btn blue" style="flex:0" onclick="toggleLivePing()">إيقاف</button>
             </div>
-
             <div class="ping-hero-row">
               <div>
                 <span id="pingNowVal" class="ping-big tnum">—</span>
@@ -195,9 +199,7 @@
               </div>
               <span id="pingQualBadge" class="pill-badge neutral">جاري القياس...</span>
             </div>
-
             <canvas id="pingCanvas" class="ping-canvas" height="110"></canvas>
-
             <div class="mini-stats-3">
               <div class="mini-stat"><span>الأدنى</span><b id="pingMinVal" class="tnum">—</b></div>
               <div class="mini-stat"><span>المتوسط</span><b id="pingAvgVal" class="tnum">—</b></div>
@@ -205,7 +207,6 @@
             </div>
           </div>
 
-          <!-- بطاقة قياس سرعة التحميل والوصول للراوتر -->
           <div class="col-stack">
             <div class="surface-card">
               <div class="card-hd">
@@ -250,7 +251,7 @@
             <b>التبليغات والإشعارات</b>
             <small id="noticesCountSub">0 إشعار</small>
           </div>
-          <button type="button" class="tonal-btn neutral" onclick="markAllNoticesRead()">تحديد الكل كمقروء</button>
+          <button type="button" class="tonal-btn neutral" style="flex:0" onclick="markAllNoticesRead()">تحديد الكل كمقروء</button>
         </div>
         <div id="noticesList" class="grouped-list"></div>
       </section>
@@ -289,6 +290,10 @@
                 <span>تحميل تطبيق الأندرويد (APK)</span>
                 <b style="color:var(--accent)">تحميل ‹</b>
               </a>
+              <a class="g-row clickable" href="../" target="_blank" rel="noopener">
+                <span>الموقع الرسمي HARON NET</span>
+                <b style="color:var(--primary)">فتح ‹</b>
+              </a>
               <button type="button" class="g-row clickable danger-row" onclick="logoutSubscriber()">
                 <span>تبديل الحساب / تسجيل الخروج</span>
                 <b>خروج ‹</b>
@@ -326,7 +331,42 @@
     </nav>
   </div>
 
+  <!-- ==================== نافذة إرسال طلب تجديد أو صيانة مباشر للوكيل ==================== -->
+  <div id="reqModal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)closeRequestModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <b>إرسال طلب مباشر إلى الوكيل</b>
+          <small>يصل الطلب فوراً إلى تطبيق الوكيل للموافقة والتنفيذ</small>
+        </div>
+        <button type="button" class="icon-circle" onclick="closeRequestModal()">✕</button>
+      </div>
+
+      <div class="req-kind-grid">
+        <button type="button" class="req-kind-chip on" data-kind="renew_cash" onclick="selectReqKind('renew_cash')">تجديد (واصل / كاش)</button>
+        <button type="button" class="req-kind-chip" data-kind="renew_debt" onclick="selectReqKind('renew_debt')">تجديد (دين / آجل)</button>
+        <button type="button" class="req-kind-chip" data-kind="outage" onclick="selectReqKind('outage')">بلاغ انقطاع</button>
+        <button type="button" class="req-kind-chip" data-kind="support" onclick="selectReqKind('support')">دعم فني</button>
+      </div>
+
+      <div class="field-group">
+        <label for="reqPhoneInp">رقم هاتفك للتواصل (اختياري)</label>
+        <input id="reqPhoneInp" type="tel" dir="ltr" placeholder="07701234567">
+      </div>
+
+      <div class="field-group">
+        <label for="reqNoteInp">ملاحظة إضافية (تغيير باقة، وقت الزيارة، أو وصف المشكلة)</label>
+        <textarea id="reqNoteInp" rows="3" placeholder="مثال: يرجى التجديد على نفس الباقة..."></textarea>
+      </div>
+
+      <div id="reqFeedbackBox" class="status-box" style="display:none"></div>
+
+      <button type="button" id="btnSendDirectReq" class="btn-primary-pill" onclick="submitDirectRequest()">إرسال الطلب مباشرة للوكيل</button>
+      <button type="button" class="tonal-btn teal" style="width:100%;margin-top:8px" onclick="openRenewWhatsApp()">أو أرسل الطلب عبر واتساب</button>
+    </div>
+  </div>
+
   <div id="toastEl" class="toast-pill"></div>
-  <script src="./app.js?v=1"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>
