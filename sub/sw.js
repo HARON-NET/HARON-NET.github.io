@@ -31,3 +31,41 @@ self.addEventListener("fetch", (e) => {
       .catch(() => caches.match(e.request))
   );
 });
+
+// === HARON_SUB_WEBPUSH_SW_V1 ===
+self.addEventListener("push", (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; }
+  catch (_) { d = { body: event.data ? event.data.text() : "" }; }
+  const title = d.title || "تنبيه من إدارة الشبكة";
+  const body = d.body || "لديك إشعار جديد حول اشتراكك";
+  const url = d.url || "./";
+  const tag = d.tag || ("haron_sub_" + Date.now());
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: "./icon.png",
+      badge: "./icon.png",
+      tag,
+      renotify: true,
+      requireInteraction: true,
+      vibrate: [220, 100, 220],
+      dir: "rtl",
+      lang: "ar",
+      data: { url },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if (c.url && "focus" in c) return c.focus();
+      }
+      return self.clients.openWindow(targetUrl);
+    })
+  );
+});
