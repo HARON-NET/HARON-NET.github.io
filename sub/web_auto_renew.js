@@ -1,25 +1,26 @@
-// HARON NET SUBSCRIBER WEB — Full Visual & Layout Parity with HARON NET Android App
+// HARON NET SUBSCRIBER WEB — Clean App Parity (No Duplicate Ping or Recent Requests Cards)
 (function () {
-  if (window.__haronSubAppParityV1) return;
-  window.__haronSubAppParityV1 = true;
+  if (window.__haronSubAppParityV2) return;
+  window.__haronSubAppParityV2 = true;
 
   const WORKER = "https://haron-sas4-lic.haronmardin.workers.dev";
   let autoState = { enabled: false, kind: "renew_cash" };
   let autoLoadedKey = "";
-  let pingHistory = [];
-  let pingBusy = false;
   let isApplying = false;
   let rafQueued = false;
 
-  function injectStyles() {
-    if (document.getElementById("haronSubAppParityCss")) return;
-    const st = document.createElement("style");
-    st.id = "haronSubAppParityCss";
-    st.textContent = `
-      .h-hero-legacy-hide { display: none !important; }
-      .h-strip-hide { display: none !important; }
+  const oldPing = document.getElementById("haronSubLivePingCard");
+  if (oldPing) oldPing.remove();
 
-      /* منتصف البطاقة الرئيسية مطابق لتطبيق الأندرويد: الاسم والتاريخ يميناً + الحلقة الدائرية يساراً */
+  function injectStyles() {
+    if (document.getElementById("haronSubAppParityCssV2")) return;
+    const st = document.createElement("style");
+    st.id = "haronSubAppParityCssV2";
+    st.textContent = `
+      .h-hero-legacy-hide,
+      .h-strip-hide,
+      .h-card-hide { display: none !important; }
+
       .h-hero-app-mid {
         display: flex;
         align-items: center;
@@ -65,7 +66,6 @@
         letter-spacing: 0.3px;
       }
 
-      /* الحلقة الدائرية لعدد الأيام المتبقية */
       .h-hero-ring-box {
         position: relative;
         width: 118px;
@@ -103,7 +103,6 @@
         margin-top: 2px;
       }
 
-      /* بطاقة تجديد الاشتراك تلقائياً (iOS Switch + كاش / بالدين) */
       .hs-auto-card {
         width: 100%;
         box-sizing: border-box;
@@ -174,7 +173,6 @@
         box-shadow: 0 3px 10px rgba(52, 199, 89, 0.32);
       }
 
-      /* تنسيق بطاقة التواصل مع الإدارة بزرّين عريضين مثل التطبيق */
       .h-contact-2col {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
@@ -189,67 +187,14 @@
         border-radius: 999px !important;
       }
 
-      /* بطاقة استجابة الشبكة والبنك (Live Ping) */
-      .hs-ping-card {
-        width: 100%;
-        box-sizing: border-box;
-        margin: 12px 0;
-        background: rgba(20, 30, 44, 0.92);
-        color: #F8FAFC;
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 22px;
-        padding: 15px 14px;
-        direction: rtl;
-      }
-      .hs-ping-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-      .hs-ping-badge {
-        padding: 4px 11px;
-        border-radius: 999px;
-        font-size: 11.5px;
-        font-weight: 800;
-      }
-      .hs-ping-refresh {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        border: 1px solid rgba(148, 163, 184, 0.22);
-        background: rgba(30, 41, 59, 0.85);
-        color: #7DD3FC;
-        font-size: 16px;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .hs-ping-chart {
-        width: 100%;
-        height: 76px;
-        border-radius: 14px;
-        background: rgba(10, 17, 27, 0.65);
-        border: 1px solid rgba(148, 163, 184, 0.12);
-        overflow: hidden;
-        margin-top: 8px;
-      }
-
-      /* دعم الوضع الفاتح إن فعّله المشترك */
       html[data-theme="light"] .hs-auto-card,
-      body.light .hs-auto-card,
-      html[data-theme="light"] .hs-ping-card,
-      body.light .hs-ping-card {
+      body.light .hs-auto-card {
         background: #FFFFFF;
         color: #0F172A;
         border-color: rgba(15, 23, 42, 0.12);
       }
       html[data-theme="light"] .hs-seg,
-      body.light .hs-seg,
-      html[data-theme="light"] .hs-ping-chart,
-      body.light .hs-ping-chart {
+      body.light .hs-seg {
         background: #F1F5F9;
       }
     `;
@@ -269,7 +214,6 @@
   }
 
   function findSubIdentity(heroCard) {
-    // 1) البحث في localStorage عن أي إعداد يحتوي كود الشبكة واسم المستخدم
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
@@ -284,7 +228,6 @@
       }
     } catch (_) {}
 
-    // 2) القراءة الاحتياطية مباشرةً من واجهة الصفحة
     const allTxt = (heroCard ? heroCard.innerText : document.body.innerText) || "";
     const um = allTxt.match(/@([A-Za-z0-9._-]+)/);
     const cm = allTxt.match(/\b([A-Z0-9]{5,10})\b/);
@@ -302,9 +245,7 @@
       const txt = heroCard.textContent || "";
       if (txt.includes("تاريخ الانتهاء") && txt.includes("طلب تجديد مباشر")) {
         const parent = heroCard.parentElement;
-        if (parent && parent.children.length >= 3) {
-          break;
-        }
+        if (parent && parent.children.length >= 3) break;
       }
       heroCard = heroCard.parentElement;
     }
@@ -313,11 +254,23 @@
     const homePane = heroCard.parentElement;
     const kids = Array.from(homePane.children);
     const statusStrip = kids.find((el) => el !== heroCard && /الجلسة نشطة|آخر تحديث/.test(el.textContent || "") && (el.textContent || "").length < 120);
-    const reqsCard = kids.find((el) => el !== heroCard && (el.textContent || "").includes("آخر طلباتك المرسلة للوكيل"));
-    const statsGrid = kids.find((el) => el !== heroCard && (el.textContent || "").includes("الباقة الحالية") && (el.textContent || "").includes("مدة الجلسة"));
-    const contactCard = kids.find((el) => el !== heroCard && ((el.textContent || "").includes("تواصل سريع مع الإدارة") || (el.textContent || "").includes("التواصل مع الإدارة") || (el.textContent || "").includes("واتساب الوكيل")));
+    const reqsCards = kids.filter((el) => el !== heroCard && (
+      (el.textContent || "").includes("آخر طلباتك المرسلة للوكيل") ||
+      (el.textContent || "").includes("تصل مباشرةً إلى صندوق الطلبات")
+    ));
+    const contactCard = kids.find((el) => el !== heroCard && (
+      (el.textContent || "").includes("تواصل سريع مع الإدارة") ||
+      (el.textContent || "").includes("التواصل مع الإدارة") ||
+      (el.textContent || "").includes("واتساب الوكيل")
+    ));
+    const statBlocks = kids.filter((el) => {
+      if (el === heroCard || el === statusStrip || el === contactCard || reqsCards.includes(el)) return false;
+      if (el.id === "haronSubAutoRenewCard" || el.id === "haronSubLivePingCard") return false;
+      const t = el.textContent || "";
+      return t.includes("الباقة الحالية") || t.includes("الدين") || t.includes("مدة الجلسة") || t.includes("عنوان الآيبي");
+    });
 
-    return { homePane, heroCard, statusStrip, reqsCard, statsGrid, contactCard };
+    return { homePane, heroCard, statusStrip, reqsCards, statBlocks, contactCard };
   }
 
   function extractHeroData(heroCard) {
@@ -363,8 +316,6 @@
     if (kids.length < 3) return;
 
     const data = extractHeroData(heroCard);
-    // أول عنصر = شارات الحالة والكود، آخر عنصر = أزرار طلب التجديد وبلاغ الانقطاع
-    const topBar = kids[0];
     const bottomBtns = kids[kids.length - 1];
     for (let i = 1; i < kids.length - 1; i++) {
       kids[i].classList.add("h-hero-legacy-hide");
@@ -413,31 +364,33 @@
     mid.querySelector(".h-hero-app-exp-val").textContent = data.expDate;
   }
 
-  function polishStatsGrid(statsGrid) {
-    if (!statsGrid || statsGrid.dataset.haronPolished === "1") return;
-    statsGrid.dataset.haronPolished = "1";
-    const tiles = Array.from(statsGrid.children);
-    tiles.forEach((tile) => {
-      const txt = tile.textContent || "";
-      if (txt.includes("الدين المسجّل")) {
-        tile.querySelectorAll("*").forEach((n) => {
-          if (n.children.length === 0 && n.textContent.trim() === "الدين المسجّل") {
-            n.textContent = "الدين (غير واصل)";
-          }
-        });
-      }
-      if (txt.includes("عنوان الآيبي")) {
-        tile.style.cursor = "pointer";
-        tile.querySelectorAll("*").forEach((n) => {
-          if (n.children.length === 0 && n.textContent.includes("عنوان الآيبي")) {
-            n.textContent = "عنوان الآيبي (اضغط للنسخ)";
-          }
-        });
-        tile.addEventListener("click", () => {
-          const m = (tile.textContent || "").match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/);
-          if (m) copyText(m[0], "تم نسخ عنوان الآيبي: " + m[0]);
-        });
-      }
+  function polishStatsBlocks(statBlocks) {
+    statBlocks.forEach((blk) => {
+      if (blk.dataset.haronPolished === "1") return;
+      blk.dataset.haronPolished = "1";
+      const tiles = blk.children.length ? Array.from(blk.children) : [blk];
+      tiles.forEach((tile) => {
+        const txt = tile.textContent || "";
+        if (txt.includes("الدين المسجّل")) {
+          tile.querySelectorAll("*").forEach((n) => {
+            if (n.children.length === 0 && n.textContent.trim() === "الدين المسجّل") {
+              n.textContent = "الدين (غير واصل)";
+            }
+          });
+        }
+        if (txt.includes("عنوان الآيبي")) {
+          tile.style.cursor = "pointer";
+          tile.querySelectorAll("*").forEach((n) => {
+            if (n.children.length === 0 && n.textContent.includes("عنوان الآيبي")) {
+              n.textContent = "عنوان الآيبي (اضغط للنسخ)";
+            }
+          });
+          tile.addEventListener("click", () => {
+            const m = (tile.textContent || "").match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/);
+            if (m) copyText(m[0], "تم نسخ عنوان الآيبي: " + m[0]);
+          });
+        }
+      });
     });
   }
 
@@ -532,105 +485,6 @@
     if (bd) bd.onclick = () => { autoState.kind = "renew_debt"; renderAutoRenewCard(heroCard, card); syncAutoRenew(heroCard, "set", { enabled: true, kind: "renew_debt" }); };
   }
 
-  function drawPingChart(card) {
-    const svg = card.querySelector("#hsPingSvg");
-    const avgEl = card.querySelector("#hsPingAvg");
-    const badge = card.querySelector("#hsPingBadge");
-    if (!svg || !avgEl || !badge) return;
-
-    const valid = pingHistory.filter((v) => v > 0);
-    if (!valid.length) {
-      avgEl.textContent = "المعدل: —";
-      badge.textContent = "جاري الفحص";
-      badge.style.background = "rgba(148,163,184,0.2)";
-      badge.style.color = "#CBD5E1";
-      return;
-    }
-    const avg = Math.round(valid.reduce((a, b) => a + b, 0) / valid.length);
-    const last = valid[valid.length - 1];
-    avgEl.textContent = `المعدل: ${avg} ms`;
-
-    const col = last < 120 ? "#10B981" : (last < 260 ? "#F59E0B" : "#EF4444");
-    badge.textContent = last < 120 ? `${last} ms · مستقر` : (last < 260 ? `${last} ms · متوسط` : `${last} ms · مرتفع`);
-    badge.style.background = last < 120 ? "rgba(16,185,129,0.18)" : (last < 260 ? "rgba(245,158,11,0.18)" : "rgba(239,68,68,0.18)");
-    badge.style.color = col;
-
-    const maxV = Math.max(120, ...valid) * 1.15;
-    const pts = valid.map((v, i) => {
-      const x = valid.length === 1 ? 150 : (i / (valid.length - 1)) * 300;
-      const y = 70 - Math.min(60, (v / maxV) * 58);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    });
-    const linePts = valid.length === 1 ? `0,${pts[0].split(",")[1]} 300,${pts[0].split(",")[1]}` : pts.join(" ");
-    const areaPts = `0,76 ${linePts} 300,76`;
-    svg.innerHTML = `
-      <defs>
-        <linearGradient id="hsPingGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${col}" stop-opacity="0.38"></stop>
-          <stop offset="100%" stop-color="${col}" stop-opacity="0.02"></stop>
-        </linearGradient>
-      </defs>
-      <polygon points="${areaPts}" fill="url(#hsPingGrad)"></polygon>
-      <polyline points="${linePts}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
-    `;
-  }
-
-  async function measurePing(card) {
-    if (pingBusy || !card) return;
-    pingBusy = true;
-    try {
-      for (let i = 0; i < (pingHistory.length === 0 ? 4 : 1); i++) {
-        const t0 = performance.now();
-        await fetch(WORKER + "/api/push/vapid-key?t=" + Date.now(), { cache: "no-store" });
-        const ms = Math.max(5, Math.round(performance.now() - t0));
-        pingHistory.push(ms);
-        if (pingHistory.length > 14) pingHistory.shift();
-        drawPingChart(card);
-        if (i < 3) await new Promise((r) => setTimeout(r, 260));
-      }
-    } catch (_) {
-      const badge = card.querySelector("#hsPingBadge");
-      if (badge) {
-        badge.textContent = "منقطع";
-        badge.style.background = "rgba(239,68,68,0.2)";
-        badge.style.color = "#F87171";
-      }
-    } finally {
-      pingBusy = false;
-    }
-  }
-
-  function ensurePingCard() {
-    let card = document.getElementById("haronSubLivePingCard");
-    if (!card) {
-      card = document.createElement("div");
-      card.id = "haronSubLivePingCard";
-      card.className = "hs-ping-card";
-      card.innerHTML = `
-        <div class="hs-ping-head">
-          <div>
-            <b style="font-size:14.5px;display:block">استجابة الشبكة والبنك</b>
-            <small style="color:#94A3B8;font-size:11.5px" dir="ltr">HARON Cloud · Live RTT</small>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span id="hsPingBadge" class="hs-ping-badge">جاري الفحص</span>
-            <button type="button" id="hsPingRefreshBtn" class="hs-ping-refresh" title="فحص الاستجابة">↻</button>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#CBD5E1">
-          <span id="hsPingAvg">المعدل: —</span>
-          <span style="color:#94A3B8;font-size:11px">ms</span>
-        </div>
-        <div class="hs-ping-chart">
-          <svg id="hsPingSvg" viewBox="0 0 300 76" preserveAspectRatio="none" style="width:100%;height:100%;display:block"></svg>
-        </div>
-      `;
-      card.querySelector("#hsPingRefreshBtn").onclick = () => measurePing(card);
-      setTimeout(() => measurePing(card), 500);
-    }
-    return card;
-  }
-
   function applyParity() {
     if (isApplying) return;
     const s = findHomeStructure();
@@ -639,17 +493,17 @@
     isApplying = true;
     try {
       injectStyles();
+      const pingEl = document.getElementById("haronSubLivePingCard");
+      if (pingEl) pingEl.remove();
+
       upgradeHeroCard(s.heroCard);
       if (s.statusStrip) s.statusStrip.classList.add("h-strip-hide");
-      if (s.statsGrid) polishStatsGrid(s.statsGrid);
+      s.reqsCards.forEach((el) => el.classList.add("h-card-hide"));
+      polishStatsBlocks(s.statBlocks);
       if (s.contactCard) polishContactCard(s.contactCard);
 
       const autoCard = ensureAutoRenewCard(s.heroCard);
-      const pingCard = ensurePingCard();
-
-      // ترتيب مطابق تماماً لتطبيق HARON NET:
-      // 1) البطاقة الرئيسية -> 2) التجديد التلقائي -> 3) بطاقات 2x2 -> 4) التواصل -> 5) استجابة الشبكة -> 6) آخر الطلبات
-      const ordered = [s.heroCard, autoCard, s.statsGrid, s.contactCard, pingCard, s.reqsCard].filter(Boolean);
+      const ordered = [s.heroCard, autoCard, ...s.statBlocks, s.contactCard].filter(Boolean);
       for (let i = 1; i < ordered.length; i++) {
         const prev = ordered[i - 1];
         const curr = ordered[i];
@@ -673,7 +527,7 @@
 
   const obs = new MutationObserver(schedule);
   if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-  setTimeout(applyParity, 400);
-  setTimeout(applyParity, 1500);
+  setTimeout(applyParity, 350);
+  setTimeout(applyParity, 1400);
   setInterval(applyParity, 4000);
 })();
