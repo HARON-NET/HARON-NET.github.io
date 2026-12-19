@@ -639,6 +639,131 @@
       .reveal { opacity: 1; transform: none; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+  
+    /* HARON_PRICING_CSS_START */
+    .hp-offer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      margin: 18px 0 26px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.12));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+    .hp-offer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #0B1120;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hp-offer-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+      min-width: 220px;
+    }
+    .hp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 1080px) { .hp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px)  { .hp-grid { grid-template-columns: 1fr; } }
+    .hp-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px 20px;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      backdrop-filter: blur(12px);
+    }
+    .hp-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+    .hp-card-pop {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--card));
+    }
+    .hp-card-best {
+      border: 1.5px solid var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), var(--card));
+      box-shadow: 0 22px 50px -22px rgba(245, 158, 11, 0.35);
+    }
+    .hp-badge {
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+    }
+    .hp-badge-best { background: linear-gradient(135deg, #F59E0B, #FBBF24); color: #0B1120; }
+    .hp-badge-pop  { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #03131E; }
+    .hp-badge-save { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .hp-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .hp-sub   { font-size: 12.5px; color: var(--muted); min-height: 20px; margin-bottom: 14px; }
+    .hp-price-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .hp-price { font-size: 28px; font-weight: 700; color: var(--text); direction: ltr; unicode-bidi: isolate; }
+    .hp-cur   { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .hp-old   { font-size: 13.5px; color: var(--muted); text-decoration: line-through; direction: ltr; unicode-bidi: isolate; }
+    .hp-meta  { font-size: 12px; color: var(--emerald); font-weight: 600; min-height: 20px; margin-bottom: 14px; }
+    .hp-feats { list-style: none; display: grid; gap: 8px; margin: 4px 0 18px; padding: 0; font-size: 13px; color: var(--text-2); flex: 1; }
+    .hp-feats li { display: flex; align-items: center; gap: 8px; }
+    .hp-feats li::before { content: "✓"; color: var(--emerald); font-weight: 700; font-size: 14px; }
+    .hp-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .hp-cta:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .hp-cta-pop  { background: var(--sky); color: var(--sky-ink); border-color: transparent; }
+    .hp-cta-best { background: linear-gradient(135deg, #F59E0B, #D97706); color: #0B1120; border-color: transparent; }
+    .hp-dev-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+    .hp-dev-note b { color: var(--sky); }
+    /* HARON_PRICING_CSS_END */
+
   </style>
 </head>
 <body>
@@ -655,6 +780,7 @@
         <a href="#features">المميزات</a>
         <a href="#apps">التحميل</a>
         <a href="#platforms">الآيفون والكمبيوتر</a>
+        <a href="#pricing">الأسعار والعروض</a>
         <a href="#faq">الأسئلة الشائعة</a>
       </nav>
       <div class="nav-actions">
@@ -899,7 +1025,110 @@
       </div>
     </section>
 
-    <section class="section" id="faq">
+    
+  <!-- HARON_PRICING_SECTION_START -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">الباقات والأسعار</span>
+        <h2>خطط مرنة تناسب كل وكيل وبرج</h2>
+        <p>ابدأ بـ 30 يوماً تجربة مجانية كاملة، واختر بعدها الباقة الأنسب لشبكتك بخصومات حقيقية وبدون أي رسوم مخفية.</p>
+      </div>
+
+      <div class="hp-offer-bar" id="hpOfferBar">
+        <span class="hp-offer-pill">🎁 عرض خاص للوكلاء</span>
+        <div class="hp-offer-text" id="hpOfferText">5 أجهزة مشمولة مجاناً + تطبيق المشتركين والنسخ السحابي مع كل باقة — والباقة السنوية تمنحك شهرين مجاناً!</div>
+      </div>
+
+      <div class="hp-grid" id="hpPricingGrid">
+        <!-- شهر واحد -->
+        <div class="hp-card" data-plan="1m">
+          <div class="hp-title">شهر واحد</div>
+          <div class="hp-sub">بداية مرنة للتجربة العملية</div>
+          <div class="hp-price-wrap">
+            <span class="hp-price" data-p="price">5,000</span>
+            <span class="hp-cur">د.ع / شهر</span>
+          </div>
+          <div class="hp-meta" data-p="meta">5,000 د.ع شهرياً</div>
+          <ul class="hp-feats">
+            <li>5 أجهزة مشمولة مجاناً</li>
+            <li>دعم SAS4 و FTTH وإيرثلنك</li>
+            <li>تطبيق المشتركين + خزنة سحابية</li>
+            <li>تفعيل فوري عبر واتساب</li>
+          </ul>
+          <a class="hp-cta" target="_blank" rel="noopener" href="https://wa.me/9647750149398?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D8%AD%D8%AF%20%5B1m%5D">اشترك عبر واتساب</a>
+        </div>
+
+        <!-- 3 أشهر -->
+        <div class="hp-card" data-plan="3m">
+          <span class="hp-badge hp-badge-save">خصم 7%</span>
+          <div class="hp-title">3 أشهر</div>
+          <div class="hp-sub">توفير ذكي للربع السنوي</div>
+          <div class="hp-price-wrap">
+            <span class="hp-price" data-p="price">14,000</span>
+            <span class="hp-cur">د.ع</span>
+            <span class="hp-old" data-p="old">15,000</span>
+          </div>
+          <div class="hp-meta" data-p="meta">وفّر 1,000 د.ع · (~4,667 د.ع / شهر)</div>
+          <ul class="hp-feats">
+            <li>5 أجهزة مشمولة مجاناً</li>
+            <li>دعم SAS4 و FTTH وإيرثلنك</li>
+            <li>تطبيق المشتركين + خزنة سحابية</li>
+            <li>أولوية التحديثات والدعم الفني</li>
+          </ul>
+          <a class="hp-cta" target="_blank" rel="noopener" href="https://wa.me/9647750149398?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20%5B3m%5D">اشترك عبر واتساب</a>
+        </div>
+
+        <!-- 6 أشهر — الأكثر طلباً -->
+        <div class="hp-card hp-card-pop" data-plan="6m">
+          <span class="hp-badge hp-badge-pop">الأكثر طلباً 🔥</span>
+          <div class="hp-title">6 أشهر</div>
+          <div class="hp-sub">توازن مثالي بين السعر والمدة</div>
+          <div class="hp-price-wrap">
+            <span class="hp-price" data-p="price">27,000</span>
+            <span class="hp-cur">د.ع</span>
+            <span class="hp-old" data-p="old">30,000</span>
+          </div>
+          <div class="hp-meta" data-p="meta">خصم 10% · وفّر 3,000 د.ع (4,500 د.ع / شهر)</div>
+          <ul class="hp-feats">
+            <li>5 أجهزة مشمولة مجاناً</li>
+            <li>جميع مزايا PRO والويب والأندرويد</li>
+            <li>تطبيق المشتركين + تنبيهات الديون</li>
+            <li>تمديد تلقائي فوق أيامك المتبقية</li>
+          </ul>
+          <a class="hp-cta hp-cta-pop" target="_blank" rel="noopener" href="https://wa.me/9647750149398?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20%5B6m%5D">اشترك الآن عبر واتساب</a>
+        </div>
+
+        <!-- سنة كاملة — أفضل عرض -->
+        <div class="hp-card hp-card-best" data-plan="1y">
+          <span class="hp-badge hp-badge-best">أفضل عرض ⭐</span>
+          <div class="hp-title">سنة كاملة</div>
+          <div class="hp-sub">أعلى توفير · شهران مجاناً</div>
+          <div class="hp-price-wrap">
+            <span class="hp-price" data-p="price">50,000</span>
+            <span class="hp-cur">د.ع / سنة</span>
+            <span class="hp-old" data-p="old">60,000</span>
+          </div>
+          <div class="hp-meta" data-p="meta">خصم 17% · وفّر 10,000 د.ع (~4,167 د.ع / شهر)</div>
+          <ul class="hp-feats">
+            <li>5 أجهزة مشمولة مجاناً (أندرويد + ويب)</li>
+            <li>شهران مجاناً مقارنة بالاشتراك الشهري</li>
+            <li>تطبيق المشتركين + خزنة AES-256</li>
+            <li>أولوية قصوى في الدعم والتفعيل الفوري</li>
+          </ul>
+          <a class="hp-cta hp-cta-best" target="_blank" rel="noopener" href="https://wa.me/9647750149398?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%86%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%5B1y%5D">احصل على أفضل عرض ⭐</a>
+        </div>
+      </div>
+
+      <div class="hp-dev-note">
+        <div>📱 <b>5 أجهزة مشمولة مجاناً</b> مع كل باقة (يكفي لإدارة شبكتك وموظفيك). وإذا احتجت أجهزة إضافية فوق 5 أجهزة، يُضاف <b>10,000 د.ع</b> فقط لكل جهاز إضافي.</div>
+        <a class="btn btn-glass btn-sm" target="_blank" rel="noopener" href="https://wa.me/9647750149398?text=%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1">تحدث مع بوت الاشتراكات الآلي</a>
+      </div>
+    </div>
+  </section>
+  <!-- HARON_PRICING_SECTION_END -->
+
+  <section class="section" id="faq">
       <div class="container">
         <div class="sec-head reveal">
           <span class="sec-kicker">الأسئلة الشائعة</span>
@@ -1063,5 +1292,32 @@
     loadRelease(SUB_REPO, ["heroSubVer", "cardSubVer"], null);
     loadLiveIsps();
   </script>
+
+<!-- HARON_PRICING_JS_START -->
+<script>
+(function(){
+  try {
+    fetch("https://haron-sas4-lic.haronmardin.workers.dev/api/pay/config")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.ok || !Array.isArray(d.plans)) return;
+        if (d.specialOffer && d.specialOffer.subtitle) {
+          var ot = document.getElementById("hpOfferText");
+          if (ot) ot.textContent = d.specialOffer.subtitle;
+        }
+        d.plans.forEach(function(p){
+          var card = document.querySelector('#hpPricingGrid .hp-card[data-plan="' + p.id + '"]');
+          if (!card) return;
+          var pe = card.querySelector('[data-p="price"]');
+          if (pe && p.price) pe.textContent = Number(p.price).toLocaleString("en-US");
+          var oe = card.querySelector('[data-p="old"]');
+          if (oe && p.originalPrice && p.originalPrice > p.price) oe.textContent = Number(p.originalPrice).toLocaleString("en-US");
+        });
+      }).catch(function(){});
+  } catch(_) {}
+})();
+</script>
+<!-- HARON_PRICING_JS_END -->
+
 </body>
 </html>
