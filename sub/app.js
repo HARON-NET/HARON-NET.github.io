@@ -124,18 +124,50 @@ function dismissIosBanner() {
   if (b) b.style.display = "none";
 }
 
-async function fetchSubscriberStatus(agentCode, username) {
+function getSavedSubToken(agentCode, username) {
+  try {
+    const k = `haron_sub_tok_${String(agentCode || "").trim().toUpperCase()}_${String(username || "").trim().toLowerCase()}`;
+    return String(localStorage.getItem(k) || localStorage.getItem("haron_sub_tok_last") || "").trim();
+  } catch (_) { return ""; }
+}
+
+function saveSubToken(agentCode, username, tok) {
+  const clean = String(tok || "").trim();
+  if (!clean.startsWith("sub1.")) return;
+  try {
+    const k = `haron_sub_tok_${String(agentCode || "").trim().toUpperCase()}_${String(username || "").trim().toLowerCase()}`;
+    localStorage.setItem(k, clean);
+    localStorage.setItem("haron_sub_tok_last", clean);
+  } catch (_) {}
+}
+
+async function fetchSubscriberStatus(agentCode, username, phoneLast4 = "") {
+  const cleanCode = String(agentCode || "").trim().toUpperCase();
+  const cleanUser = String(username || "").trim();
+  const savedTok = getSavedSubToken(cleanCode, cleanUser);
+  const reqBody = { agentCode: cleanCode, username: cleanUser };
+  if (savedTok) reqBody.subToken = savedTok;
+  const p4 = String(phoneLast4 || "").replace(/\D/g, "").slice(-4);
+  if (p4.length === 4) reqBody.phoneLast4 = p4;
+  const hdrs = { "Content-Type": "application/json" };
+  if (savedTok) hdrs["Authorization"] = "Bearer " + savedTok;
+
   const res = await fetch(`${WORKER_BASE}/api/sub/status`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      agentCode: String(agentCode || "").trim().toUpperCase(),
-      username: String(username || "").trim()
-    })
+    headers: hdrs,
+    body: JSON.stringify(reqBody)
   });
   let j = {};
   try { j = await res.json(); } catch (_) {}
+  if (res.status === 403 && j.code === "PHONE_VERIFY_REQUIRED" && !p4) {
+    const entered = window.prompt("لحماية حسابك، أدخل آخر 4 أرقام من رقم هاتفك المسجّل لدى الوكيل:");
+    const enteredP4 = String(entered || "").replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/\D/g, "").slice(-4);
+    if (enteredP4.length === 4) {
+      return await fetchSubscriberStatus(cleanCode, cleanUser, enteredP4);
+    }
+  }
   if (!res.ok || !j.ok) throw new Error(j.error || `تعذر الاتصال بالسيرفر (HTTP ${res.status})`);
+  if (j.subToken) saveSubToken(j.agentCode || cleanCode, (j.subscriber && j.subscriber.u) || cleanUser, j.subToken);
   const sub = j.subscriber;
   if (!sub) throw new Error("بيانات المشترك غير متوفرة حالياً");
 
@@ -285,18 +317,23 @@ async function submitDirectRequest() {
   btn.textContent = "جاري إرسال الطلب إلى الوكيل...";
   fb.style.display = "none";
   try {
+    const _reqTok = getSavedSubToken(subCfg.agentCode, subCfg.pppUser);
+    const _reqHdrs = { "Content-Type": "application/json" };
+    if (_reqTok) _reqHdrs["Authorization"] = "Bearer " + _reqTok;
+    const _reqPayload = {
+      agentCode: subCfg.agentCode,
+      username: subCfg.pppUser,
+      fullName: subCfg.subName || subCfg.pppUser,
+      phone,
+      kind: selectedReqKind,
+      plan: subCfg.profile || "",
+      note
+    };
+    if (_reqTok) _reqPayload.subToken = _reqTok;
     const res = await fetch(`${WORKER_BASE}/api/sub/request`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        agentCode: subCfg.agentCode,
-        username: subCfg.pppUser,
-        fullName: subCfg.subName || subCfg.pppUser,
-        phone,
-        kind: selectedReqKind,
-        plan: subCfg.profile || "",
-        note
-      })
+      headers: _reqHdrs,
+      body: JSON.stringify(_reqPayload)
     });
     const j = await res.json().catch(() => ({}));
     if (!res.ok || !j.ok) throw new Error(j.error || `تعذر إرسال الطلب (HTTP ${res.status})`);

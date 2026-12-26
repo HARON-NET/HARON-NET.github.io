@@ -418,11 +418,19 @@
     const id = findSubIdentity(heroCard);
     if (!id) return;
     const key = id.agentCode + ":" + id.username;
+    let _subTok = "";
+    try {
+      const tk = `haron_sub_tok_${String(id.agentCode || "").trim().toUpperCase()}_${String(id.username || "").trim().toLowerCase()}`;
+      _subTok = String(localStorage.getItem(tk) || localStorage.getItem("haron_sub_tok_last") || "").trim();
+    } catch (_) {}
     const body = Object.assign({ agentCode: id.agentCode, username: id.username, action }, patch || {});
+    if (_subTok) body.subToken = _subTok;
+    const _hdrs = { "Content-Type": "application/json; charset=utf-8" };
+    if (_subTok) _hdrs["Authorization"] = "Bearer " + _subTok;
     try {
       const r = await fetch(WORKER + "/api/sub/auto-renew", {
         method: "POST",
-        headers: { "Content-Type": "application/json; charset=utf-8" },
+        headers: _hdrs,
         body: JSON.stringify(body),
       });
       const j = await r.json().catch(() => null);
